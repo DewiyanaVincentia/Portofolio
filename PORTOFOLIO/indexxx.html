@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator Sederhana</title>
+  <style>
+    body {
+      background: #ffe6f0;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .calculator {
+      background: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 360px;
+    }
+    .display {
+      font-size: 1.5rem;
+      padding: 15px;
+      background: #f0f0f0;
+      border-radius: 10px;
+      text-align: right;
+      min-height: 50px;
+      margin-bottom: 15px;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    button {
+      font-size: 1.2rem;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      background: #ff69b4;
+      color: white;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button.operator {
+      background: #ff85c1;
+    }
+    button.equal {
+      background: #2ed573;
+      grid-column: span 2;
+    }
+    button.clear {
+      background: #ff6b6b;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button onclick="append('7')">7</button>
+      <button onclick="append('8')">8</button>
+      <button onclick="append('9')">9</button>
+      <button class="operator" onclick="append('+')">+</button>
+
+      <button onclick="append('4')">4</button>
+      <button onclick="append('5')">5</button>
+      <button onclick="append('6')">6</button>
+      <button class="operator" onclick="append('-')">−</button>
+
+      <button onclick="append('1')">1</button>
+      <button onclick="append('2')">2</button>
+      <button onclick="append('3')">3</button>
+      <button class="operator" onclick="append('*')">×</button>
+
+      <button onclick="append('0')">0</button>
+      <button onclick="append('.')">.</button>
+      <button class="clear" onclick="clearDisplay()">C</button>
+      <button class="operator" onclick="append('/')">÷</button>
+
+      <button class="equal" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <script>
+    let display = document.getElementById('display');
+    let currentExpression = '';
+
+    function append(value) {
+      if (display.textContent === '0' || display.textContent.includes('=')) {
+        currentExpression = '';
+      }
+      currentExpression += value;
+      display.textContent = currentExpression;
+    }
+
+    function clearDisplay() {
+      currentExpression = '';
+      display.textContent = '0';
+    }
+
+    function calculate() {
+      try {
+        let result = eval(currentExpression);
+        display.textContent = `${currentExpression} = ${result}`;
+        currentExpression = result.toString(); // Biar bisa dihitung lagi
+      } catch (e) {
+        display.textContent = 'Error';
+        currentExpression = '';
+      }
+    }
+  </script>
+</body>
+</html>

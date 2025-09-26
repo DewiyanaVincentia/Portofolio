@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Latihan Ketik Dasar</title>
+  <style>
+    body {
+      background: #f0f8ff;
+      color: #333;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+    h1 {
+      text-align: center;
+      color: #4a90e2;
+    }
+    #timer {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      text-align: right;
+    }
+    #textToType {
+      background-color: #d9f0ff;
+      border-radius: 8px;
+      padding: 15px;
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      user-select: none;
+      white-space: pre-wrap;
+    }
+    #typingInput {
+      width: 100%;
+      font-size: 1.2rem;
+      padding: 10px;
+      border: 2px solid #4a90e2;
+      border-radius: 8px;
+    }
+    #feedback {
+      margin-top: 10px;
+      min-height: 24px;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    .error {
+      color: red;
+    }
+    .correct {
+      color: green;
+    }
+    button {
+      margin-top: 15px;
+      background-color: #4a90e2;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: block;
+      width: 100%;
+    }
+    button:hover {
+      background-color: #357ABD;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Latihan Ketik Dasar</h1>
+  <div id="timer">Waktu: 150 detik</div>
+  <div id="textToType"></div>
+
+  <input type="text" id="typingInput" placeholder="Ketik di sini..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" disabled />
+
+  <div id="feedback"></div>
+  <button id="startBtn">Mulai Latihan</button>
+
+  <script>
+    const sentences = [
+      "ayo semangat!",
+      "7 * 3 - 2 + 8 / 4",
+      "belajar & berjuang",
+      "cinta itu unik :)",
+      "3 9 1 4 7 2 5",
+      "mengetik cepat itu seru!",
+      "@ kamu di mana?",
+      "kode: #A1B2C3",
+      "hidup = petualangan",
+      "latihan setiap hari",
+      "2 4 6 8 0 1 3",
+      "aku kamu dan bintang",
+      "~ jangan menyerah ~",
+      "1 + 1 = 3? hehe",
+      "namamu siapa?",
+      "^_^ hari ini cerah",
+      "belajar coding yuk",
+      "123abcXYZ",
+      "login: user_01",
+      "error 404 not found",
+      "u & i = ",
+      "print(‘halo dunia’)",
+      "!! jangan lupa makan",
+      "zzZ ngantuk banget",
+      "main game dulu yuk!",
+      "kenapa yaa begini?",
+      "update status dulu",
+      "password: ******",
+      "tugasnya udah belum?",
+      "santai tapi fokus",
+      "9 8 7 6 5 4 3 2 1",
+      "aku suka mie goreng",
+      "semangat pagi guys!",
+      "(kode rahasia di sini)",
+      "upload file segera!",
+      "#belajar #santai #happy",
+      "ping!!!",
+      "404 | not today",
+      "beli pulsa di mana?",
+      "scroll terus ke bawah",
+      "haha lucu banget woi",
+      "kamu keren banget!",
+      "progres: 98%",
+      "@admin tolong bantu",
+      "copy paste please",
+      "run.exe berhasil",
+      "apa kabar dunia?",
+      "menu: home, about, exit",
+      "love u 3000",
+      "0xDEADBEEF",
+      "error: brain not found",
+      "zoom meeting jam 8",
+      "hasil: sukses!",
+      "apa ya maksudnya...",
+      "no pain no gain",
+      "klik tombol biru",
+      "*loading...",
+      "oke sip gaskeun",
+      "GGWP bro!",
+      "kenapa ngelag ya?",
+      "btw besok libur",
+      "upload file.zip",
+      "good luck ya!",
+      "~ akhir dari segalanya ~",
+      "// ini komentar kode",
+      "[data hilang]",
+      "hapus cache dulu",
+      "jangan lupa save",
+      "wait a sec...",
+      "{mulai lagi}",
+      "<html>...</html>",
+      "& kamu tetap di hati"
+    ];
+
+    const timerDisplay = document.getElementById('timer');
+    const textToType = document.getElementById('textToType');
+    const typingInput = document.getElementById('typingInput');
+    const feedback = document.getElementById('feedback');
+    const startBtn = document.getElementById('startBtn');
+
+    let timer;
+    let timeLeft = 150; // UBAH DISINI
+    let currentSentenceIndex = 0;
+    let isRunning = false;
+    let correctCount = 0;
+
+    function startGame() {
+      if (isRunning) return;
+      isRunning = true;
+      timeLeft = 150; // UBAH DISINI
+      currentSentenceIndex = 0;
+      correctCount = 0;
+      timerDisplay.textContent = `Waktu: ${timeLeft} detik`;
+      feedback.textContent = '';
+      typingInput.value = '';
+      typingInput.disabled = false;
+      typingInput.focus();
+      showSentence(currentSentenceIndex);
+
+      timer = setInterval(() => {
+        timeLeft--;
+        timerDisplay.textContent = `Waktu: ${timeLeft} detik`;
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          endGame();
+        }
+      }, 1000);
+    }
+
+    function showSentence(index) {
+      textToType.textContent = sentences[index];
+      typingInput.value = '';
+      feedback.textContent = '';
+    }
+
+    function checkInput() {
+      const target = sentences[currentSentenceIndex];
+      const typed = typingInput.value;
+
+      if (typed === target) {
+        feedback.textContent = 'Tepat! 🎉';
+        feedback.className = 'correct';
+        correctCount++;
+        setTimeout(() => {
+          currentSentenceIndex = (currentSentenceIndex + 1) % sentences.length;
+          showSentence(currentSentenceIndex);
+        }, 800);
+        return;
+      }
+
+      for (let i = 0; i < typed.length; i++) {
+        if (typed[i] !== target[i]) {
+          let wrongChar = target[i] || '∅';
+          feedback.innerHTML = `Kesalahan pada karakter ke-${i + 1}: <span class="error">"${wrongChar}"</span>`;
+          feedback.className = 'error';
+          return;
+        }
+      }
+
+      feedback.textContent = '';
+      feedback.className = '';
+    }
+
+    function endGame() {
+      isRunning = false;
+      typingInput.disabled = true;
+      feedback.textContent = `Waktu habis! Kamu berhasil mengetik ${correctCount} kalimat dengan benar selama 150 detik.`;
+      feedback.className = 'correct';
+    }
+
+    startBtn.addEventListener('click', startGame);
+    typingInput.addEventListener('input', () => {
+      if (isRunning) checkInput();
+    });
+  </script>
+
+</body>
+</html>
